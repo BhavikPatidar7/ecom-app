@@ -8,6 +8,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class UserService {
@@ -23,5 +24,24 @@ public class UserService {
     public ResponseEntity<?> createUser(User user){
         userRepository.save(user);
         return new ResponseEntity<>(HttpStatus.NO_CONTENT);
+    }
+
+    public ResponseEntity<?> deleteUser(Long id){
+        Optional<User> user = userRepository.findById(id);
+        if(user.isPresent()){
+            userRepository.deleteById(id);
+            return new ResponseEntity<>(HttpStatus.OK);
+        }
+        return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+    }
+
+    public ResponseEntity<User> updateUser(User user, Long id){
+        Optional<User> userData = userRepository.findById(id);
+        return userData.map(existionUser -> {
+            existionUser.setUserName(user.getUserName());
+            existionUser.setLastName(user.getLastName());
+            userRepository.save(existionUser);
+            return new ResponseEntity<>(user, HttpStatus.OK);
+        }).orElse(new ResponseEntity<>(HttpStatus.NOT_FOUND));
     }
 }

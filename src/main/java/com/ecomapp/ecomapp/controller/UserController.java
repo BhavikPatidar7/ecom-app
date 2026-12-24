@@ -24,4 +24,14 @@ public class UserController {
     public ResponseEntity<?> createUser(@RequestBody User user){
         return userService.createUser(user);
     }
+
+    @PostMapping("delete-user/{id}")
+    public ResponseEntity<?> deleteUser(@PathVariable Long id){
+        return userService.deleteUser(id);
+    }
+
+    @PutMapping("update-user/{id}")
+    public ResponseEntity<User> updateUser(@RequestBody User user, @PathVariable Long id){
+        return userService.updateUser(user, id);
+    }
 }
