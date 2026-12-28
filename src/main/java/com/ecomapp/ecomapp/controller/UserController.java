@@ -20,10 +20,6 @@ public class UserController {
         return userService.getAllUser();
     }
 
-    @PostMapping("create-user")
-    public ResponseEntity<?> createUser(@RequestBody User user){
-        return userService.createUser(user);
-    }
 
     @PostMapping("delete-user/{id}")
     public ResponseEntity<?> deleteUser(@PathVariable Long id){
