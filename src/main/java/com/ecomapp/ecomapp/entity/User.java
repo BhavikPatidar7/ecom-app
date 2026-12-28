@@ -1,12 +1,12 @@
 package com.ecomapp.ecomapp.entity;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import lombok.NonNull;
+
+import java.util.List;
 
 @Data
 @AllArgsConstructor
@@ -16,6 +16,12 @@ public class User {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+    @NonNull
+    @Column(unique = true)
     private String userName;
     private String lastName;
+    @NonNull
+    private String password;
+    private List<String> roles;
+
 }
