@@ -1,6 +1,7 @@
 package com.ecomapp.ecomapp.services;
 
 import com.ecomapp.ecomapp.entity.User;
+import com.ecomapp.ecomapp.enums.Role;
 import com.ecomapp.ecomapp.repositories.UserRepository;
 import com.ecomapp.ecomapp.utils.JwtUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -33,7 +34,7 @@ public class AuthService {
 
     public ResponseEntity<User> createUser(User user){
         user.setPassword(passwordEncoder.encode(user.getPassword()));
-        user.setRoles(List.of("USER"));
+        user.setRoles(Role.CUSTOMER);
         userRepository.save(user);
         return new ResponseEntity<>(user, HttpStatus.CREATED);
     }

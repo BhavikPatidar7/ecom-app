@@ -15,7 +15,7 @@ public class AuthController {
     @Autowired
     private AuthService authService;
 
-    @PostMapping("/sign-in")
+    @PostMapping("/signin")
     public ResponseEntity<User> createUser(@RequestBody User user){
         return authService.createUser(user);
     }

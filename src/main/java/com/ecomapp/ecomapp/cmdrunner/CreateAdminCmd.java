@@ -1,6 +1,7 @@
 package com.ecomapp.ecomapp.cmdrunner;
 
 import com.ecomapp.ecomapp.entity.User;
+import com.ecomapp.ecomapp.enums.Role;
 import com.ecomapp.ecomapp.repositories.UserRepository;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.CommandLineRunner;
@@ -20,7 +21,7 @@ public class CreateAdminCmd {
                User admin = new User();
                admin.setUserName("Admin");
                admin.setPassword(passwordEncoder.encode("123"));
-               admin.setRoles(List.of("Admin"));
+               admin.setRoles(Role.ADMIN);
                userRepository.save(admin);
                log.info("Admin user Created");
            }

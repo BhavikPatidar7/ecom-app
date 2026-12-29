@@ -1,5 +1,6 @@
 package com.ecomapp.ecomapp.entity;
 
+import com.ecomapp.ecomapp.enums.Role;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -22,6 +23,6 @@ public class User {
     private String lastName;
     @NonNull
     private String password;
-    private List<String> roles;
-
+    @Enumerated(EnumType.STRING)
+    private Role roles;
 }
