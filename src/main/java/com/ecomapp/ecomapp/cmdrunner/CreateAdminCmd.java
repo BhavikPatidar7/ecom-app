@@ -20,6 +20,7 @@ public class CreateAdminCmd {
                admin.setUserName("Admin");
                admin.setPassword(passwordEncoder.encode("123"));
                admin.setRoles(Role.ADMIN);
+               admin.setActive(true);
                userRepository.save(admin);
                log.info("Admin user Created");
            }

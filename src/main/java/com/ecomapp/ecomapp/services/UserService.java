@@ -1,6 +1,9 @@
 package com.ecomapp.ecomapp.services;
 
+import com.ecomapp.ecomapp.dto.UserRequest;
+import com.ecomapp.ecomapp.dto.UserResponse;
 import com.ecomapp.ecomapp.entity.User;
+import com.ecomapp.ecomapp.mapper.UserRequestResponseMapper;
 import com.ecomapp.ecomapp.repositories.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -10,15 +13,21 @@ import org.springframework.stereotype.Service;
 import java.util.List;
 import java.util.Optional;
 
+
 @Service
 public class UserService {
 
     @Autowired
     private UserRepository userRepository;
 
-    public ResponseEntity<List<User>> getAllUser(){
+    @Autowired
+    private UserRequestResponseMapper userRequestResponseMapper;
+
+    public ResponseEntity<List<UserResponse>> getAllUser(){
         List<User> users = userRepository.findAll();
-        return new ResponseEntity<>(users, HttpStatus.OK);
+        List<UserResponse> userResponses = users.stream().
+                map(user -> userRequestResponseMapper.mapUserToUserResponse(user)).toList();
+        return new ResponseEntity<>(userResponses, HttpStatus.OK);
     }
 
     public ResponseEntity<?> deleteUser(Long id){
@@ -30,13 +39,14 @@ public class UserService {
         return new ResponseEntity<>(HttpStatus.NOT_FOUND);
     }
 
-    public ResponseEntity<User> updateUser(User user, Long id){
+    public ResponseEntity<UserResponse> updateUser(UserRequest userRequest, Long id){
+        User user = userRequestResponseMapper.mapUserRequestToUser(userRequest);
         Optional<User> userData = userRepository.findById(id);
         return userData.map(existionUser -> {
             existionUser.setUserName(user.getUserName());
             existionUser.setLastName(user.getLastName());
             userRepository.save(existionUser);
-            return new ResponseEntity<>(user, HttpStatus.OK);
+            return new ResponseEntity<>(userRequestResponseMapper.mapUserToUserResponse(user), HttpStatus.OK);
         }).orElse(new ResponseEntity<>(HttpStatus.NOT_FOUND));
     }
 

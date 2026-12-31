@@ -13,6 +13,7 @@ import org.springframework.security.config.annotation.method.configuration.Enabl
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
+import org.springframework.security.config.annotation.web.configurers.HeadersConfigurer;
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -33,9 +34,10 @@ public class SpringSecurityConfig{
     SecurityFilterChain appSecurity(HttpSecurity http) throws Exception{
          http.csrf(AbstractHttpConfigurer::disable).
                  httpBasic(AbstractHttpConfigurer::disable).
+                 headers(headers -> headers.frameOptions(HeadersConfigurer.FrameOptionsConfig:: sameOrigin)).
                  sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS)).
                  authenticationManager(authenticationManager()).
-                authorizeHttpRequests(req -> req.requestMatchers("/public/health-check", "/login", "/signin").permitAll().
+                authorizeHttpRequests(req -> req.requestMatchers("/public/health-check", "/login", "/signin", "/v3/api-docs/**", "/swagger-ui/**", "/h2-console/**", "/favicon.ico").permitAll().
                         anyRequest().authenticated());
          http.addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);
         return http.build();

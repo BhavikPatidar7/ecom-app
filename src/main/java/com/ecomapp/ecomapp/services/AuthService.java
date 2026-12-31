@@ -1,7 +1,11 @@
 package com.ecomapp.ecomapp.services;
 
+import com.ecomapp.ecomapp.dto.LoginUserRequest;
+import com.ecomapp.ecomapp.dto.UserRequest;
+import com.ecomapp.ecomapp.dto.UserResponse;
 import com.ecomapp.ecomapp.entity.User;
 import com.ecomapp.ecomapp.enums.Role;
+import com.ecomapp.ecomapp.mapper.UserRequestResponseMapper;
 import com.ecomapp.ecomapp.repositories.UserRepository;
 import com.ecomapp.ecomapp.utils.JwtUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -10,15 +14,14 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.userdetails.UserDetails;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
-import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 
 @Service
 public class AuthService {
-    private final PasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
 
+    @Autowired
+    private UserRequestResponseMapper userRequestResponseMapper;
     @Autowired
     private UserRepository userRepository;
 
@@ -31,14 +34,16 @@ public class AuthService {
     @Autowired
     private JwtUtils jwtUtils;
 
-    public ResponseEntity<User> createUser(User user){
-        user.setPassword(passwordEncoder.encode(user.getPassword()));
+    public ResponseEntity<UserResponse> createUser(UserRequest userRequest){
+        User user = userRequestResponseMapper.mapUserRequestToUser(userRequest);
         user.setRoles(Role.CUSTOMER);
+        user.setActive(true);
         userRepository.save(user);
-        return new ResponseEntity<>(user, HttpStatus.CREATED);
+        return new ResponseEntity<>(userRequestResponseMapper.mapUserToUserResponse(user), HttpStatus.CREATED);
     }
 
-    public ResponseEntity<String> login(User user){
+    public ResponseEntity<String> login(LoginUserRequest loginUserRequest){
+        User user = userRequestResponseMapper.mapLoginUserRequestToUser(loginUserRequest);
         try {
             authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(user.getUserName(), user.getPassword()));
             UserDetails userDetails = userDetailService.loadUserByUsername(user.getUserName());
@@ -48,4 +53,6 @@ public class AuthService {
             return new ResponseEntity<>("Failed to login", HttpStatus.UNAUTHORIZED);
         }
     }
+
+
 }

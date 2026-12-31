@@ -12,5 +12,8 @@ spring:
       ddl-auto: create
     open-in-view: false
 
+springdoc:
+  swagger-ui:
+    path: /swagger-ui
 jwt:
   secrete_key: ${SECRET_KEY}
