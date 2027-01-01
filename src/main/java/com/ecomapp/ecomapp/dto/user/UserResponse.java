@@ -1,4 +1,4 @@
-package com.ecomapp.ecomapp.dto;
+package com.ecomapp.ecomapp.dto.user;
 
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -11,6 +11,6 @@ public class UserResponse {
     private String lastName;
     private String email;
     private String phone;
+    private String profileUrl;
     private boolean isActive;
-    private AddressDto address;
 }

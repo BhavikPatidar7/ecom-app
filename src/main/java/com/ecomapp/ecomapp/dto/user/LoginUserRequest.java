@@ -1,4 +1,4 @@
-package com.ecomapp.ecomapp.dto;
+package com.ecomapp.ecomapp.dto.user;
 
 import lombok.Data;
 import lombok.NoArgsConstructor;

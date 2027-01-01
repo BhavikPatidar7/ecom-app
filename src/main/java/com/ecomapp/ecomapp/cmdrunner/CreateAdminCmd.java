@@ -15,12 +15,14 @@ public class CreateAdminCmd {
     @Bean
     public CommandLineRunner createAdminUser(UserRepository userRepository, PasswordEncoder passwordEncoder) {
         return args -> {
-           if(userRepository.findByUserName("Admin") == null){
+           if(userRepository.findByUserName("admin") == null){
                User admin = new User();
-               admin.setUserName("Admin");
+               admin.setUserName("Admin".toLowerCase());
+               admin.setFirstName("Admin");
                admin.setPassword(passwordEncoder.encode("123"));
                admin.setRoles(Role.ADMIN);
                admin.setActive(true);
+               admin.setAccountNonLocked(false);
                userRepository.save(admin);
                log.info("Admin user Created");
            }

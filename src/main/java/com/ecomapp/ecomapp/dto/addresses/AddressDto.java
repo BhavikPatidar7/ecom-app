@@ -1,4 +1,4 @@
-package com.ecomapp.ecomapp.dto;
+package com.ecomapp.ecomapp.dto.addresses;
 
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -6,10 +6,13 @@ import lombok.NoArgsConstructor;
 @Data
 @NoArgsConstructor
 public class AddressDto {
+    private Long id;
+    private String fullName;
     private String house;
     private String street;
     private String city;
     private String state;
     private String country;
     private String zipCode;
+    private boolean isDefault;
 }

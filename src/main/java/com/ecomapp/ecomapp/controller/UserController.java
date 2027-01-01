@@ -1,14 +1,14 @@
 package com.ecomapp.ecomapp.controller;
 
-import com.ecomapp.ecomapp.dto.UserRequest;
-import com.ecomapp.ecomapp.dto.UserResponse;
+import com.ecomapp.ecomapp.dto.user.UpdateUserRequest;
+
+import com.ecomapp.ecomapp.dto.user.UserResponse;
 import com.ecomapp.ecomapp.services.UserService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -23,10 +23,16 @@ public class UserController {
     @Autowired
     private UserService userService;
     @GetMapping("get-all")
-    @PreAuthorize("hasAuthority('USER_DELETE')")
     @Operation(summary = "Get all user Details")
+    //    @PreAuthorize("hasAuthority('USER_READ')")
     public ResponseEntity<List<UserResponse>> getAllUser(){
         return userService.getAllUser();
+    }
+
+    @GetMapping("profile")
+    @Operation(summary = "Get user Profile")
+    public ResponseEntity<UserResponse> getProfile(){
+        return userService.getProfile();
     }
 
     @PostMapping("delete-user/{id}")
@@ -35,9 +41,9 @@ public class UserController {
         return userService.deleteUser(id);
     }
 
-    @PutMapping("update-user/{id}")
+    @PutMapping("update-user")
     @Operation(summary = "Update user by Id")
-    public ResponseEntity<UserResponse> updateUser(@RequestBody UserRequest userRequest, @PathVariable Long id){
-        return userService.updateUser(userRequest, id);
+    public ResponseEntity<UserResponse> updateUser(@RequestBody UpdateUserRequest userRequest){
+        return userService.updateUser(userRequest);
     }
 }

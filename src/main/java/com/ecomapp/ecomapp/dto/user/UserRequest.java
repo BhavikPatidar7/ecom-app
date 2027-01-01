@@ -1,4 +1,4 @@
-package com.ecomapp.ecomapp.dto;
+package com.ecomapp.ecomapp.dto.user;
 
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -16,5 +16,5 @@ public class UserRequest {
     private String password;
     private String email;
     private String phone;
-    private AddressDto address;
+    private String profileUrl;
 }

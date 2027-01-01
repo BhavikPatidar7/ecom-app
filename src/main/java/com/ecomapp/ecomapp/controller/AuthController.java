@@ -1,8 +1,7 @@
 package com.ecomapp.ecomapp.controller;
 
-import com.ecomapp.ecomapp.dto.LoginUserRequest;
-import com.ecomapp.ecomapp.dto.UserRequest;
-import com.ecomapp.ecomapp.dto.UserResponse;
+import com.ecomapp.ecomapp.dto.user.LoginUserRequest;
+import com.ecomapp.ecomapp.dto.user.UserRequest;
 
 import com.ecomapp.ecomapp.services.AuthService;
 import io.swagger.v3.oas.annotations.Operation;
@@ -22,7 +21,7 @@ public class AuthController {
 
     @PostMapping("/signin")
     @Operation(summary = "Create account")
-    public ResponseEntity<UserResponse> createUser(@RequestBody UserRequest userRequest){
+    public ResponseEntity<?> createUser(@RequestBody UserRequest userRequest){
         return authService.createUser(userRequest);
     }
 

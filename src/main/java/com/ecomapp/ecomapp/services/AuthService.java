@@ -1,8 +1,7 @@
 package com.ecomapp.ecomapp.services;
 
-import com.ecomapp.ecomapp.dto.LoginUserRequest;
-import com.ecomapp.ecomapp.dto.UserRequest;
-import com.ecomapp.ecomapp.dto.UserResponse;
+import com.ecomapp.ecomapp.dto.user.LoginUserRequest;
+import com.ecomapp.ecomapp.dto.user.UserRequest;
 import com.ecomapp.ecomapp.entity.User;
 import com.ecomapp.ecomapp.enums.Role;
 import com.ecomapp.ecomapp.mapper.UserRequestResponseMapper;
@@ -34,12 +33,20 @@ public class AuthService {
     @Autowired
     private JwtUtils jwtUtils;
 
-    public ResponseEntity<UserResponse> createUser(UserRequest userRequest){
-        User user = userRequestResponseMapper.mapUserRequestToUser(userRequest);
-        user.setRoles(Role.CUSTOMER);
-        user.setActive(true);
-        userRepository.save(user);
-        return new ResponseEntity<>(userRequestResponseMapper.mapUserToUserResponse(user), HttpStatus.CREATED);
+    public ResponseEntity<?> createUser(UserRequest userRequest){
+        if(userRepository.existsByUserName(userRequest.getUserName())){
+            return new ResponseEntity<>("User Name already Exists", HttpStatus.BAD_REQUEST);
+        }
+        try {
+            User user = userRequestResponseMapper.mapUserRequestToUser(userRequest);
+            user.setRoles(Role.CUSTOMER);
+            user.setActive(true);
+            user.setAccountNonLocked(false);
+            userRepository.save(user);
+            return new ResponseEntity<>(userRequestResponseMapper.mapUserToUserResponse(user), HttpStatus.CREATED);
+        } catch (Exception e) {
+            return new ResponseEntity<>("Failed to create account.",HttpStatus.BAD_REQUEST);
+        }
     }
 
     public ResponseEntity<String> login(LoginUserRequest loginUserRequest){
