@@ -9,6 +9,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
 import java.util.Optional;
 
 @RestController
@@ -30,5 +31,11 @@ public class AddressController {
         Optional<AddressDto> result = addressService.updateAddress(addressDto);
         return result.map(dto -> new ResponseEntity<>(dto, HttpStatus.OK)).
                 orElseGet(() -> new ResponseEntity<>(HttpStatus.NOT_FOUND));
+    }
+
+    @GetMapping("get")
+    @Operation(summary = "Gell all address")
+    public ResponseEntity<List<AddressDto>> getAllAddress(){
+        return addressService.getAllAddress();
     }
 }

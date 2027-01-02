@@ -2,6 +2,7 @@ package com.ecomapp.ecomapp.services;
 
 import com.ecomapp.ecomapp.dto.addresses.AddressDto;
 import com.ecomapp.ecomapp.entity.Address;
+import com.ecomapp.ecomapp.entity.CustomUserDetails;
 import com.ecomapp.ecomapp.entity.User;
 import com.ecomapp.ecomapp.mapper.AddressMapper;
 import com.ecomapp.ecomapp.repositories.AddressRepository;
@@ -12,8 +13,10 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
@@ -51,5 +54,14 @@ public class AddressService {
             });
         }
         return Optional.empty();
+    }
+
+    public ResponseEntity<List<AddressDto>> getAllAddress() {
+        CustomUserDetails userDetails = (CustomUserDetails) Objects.requireNonNull(SecurityContextHolder.getContext().getAuthentication()).getPrincipal();
+        assert userDetails != null;
+        List<AddressDto> addresses = addressRepository.findByUserId(userDetails.getUserId()).stream().
+                map(addressMapper::mapAddressToAddressDto).collect(Collectors.toList());
+
+        return new ResponseEntity<>(addresses, HttpStatus.OK);
     }
 }

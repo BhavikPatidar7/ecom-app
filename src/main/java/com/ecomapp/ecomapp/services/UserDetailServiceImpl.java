@@ -1,5 +1,6 @@
 package com.ecomapp.ecomapp.services;
 
+import com.ecomapp.ecomapp.entity.CustomUserDetails;
 import com.ecomapp.ecomapp.entity.User;
 import com.ecomapp.ecomapp.enums.Permission;
 import com.ecomapp.ecomapp.enums.Role;
@@ -32,11 +33,12 @@ public class UserDetailServiceImpl implements UserDetailsService {
                         new SimpleGrantedAuthority(permission.name())
                 );
             }
-            return org.springframework.security.core.userdetails.User.builder().
-                    username(user.getUserName()).
-                    password(user.getPassword()).
-                    authorities(authorities).
-                    build();
+//            return org.springframework.security.core.userdetails.User.builder().
+//                    username(user.getUserName()).
+//                    password(user.getPassword()).
+//                    authorities(authorities).
+//                    build();
+            return new CustomUserDetails(user.getId(), user.getUserName(), user.getPassword(), authorities);
         }throw new UsernameNotFoundException("User name Not found: "+ username);
     }
 }

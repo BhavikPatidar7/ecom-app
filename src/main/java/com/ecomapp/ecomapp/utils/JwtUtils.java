@@ -1,5 +1,6 @@
 package com.ecomapp.ecomapp.utils;
 
+
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
@@ -27,7 +28,6 @@ public class JwtUtils {
     public String getUserName(String token){
         return extractClaims(token).getSubject();
     }
-
 
     private SecretKey generateSecretKey(){
         return Keys.hmacShaKeyFor(SECRET_KEY.getBytes());

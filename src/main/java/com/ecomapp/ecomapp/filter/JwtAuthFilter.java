@@ -48,7 +48,7 @@ public class JwtAuthFilter extends OncePerRequestFilter {
             SecurityContextHolder.clearContext();
         }
 
-//        response.addHeader("test", "test");
+//        response.addHeader("x-user-id",  jwtUtils.getUserId(jwt));
         filterChain.doFilter(request, response);
     }
 }
